@@ -1,0 +1,33 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import PricingProvider from './PricingProvider';
+import { migrateLegacyDatabase, repairDuplicateCollectionCopies, repairDuplicateDeckEntries, repairOverlinkedCards } from './db';
+import './style.css';
+import './themes.css';
+import './import-mobile.css';
+import './deck-collection.css';
+import './insight-pips.css';
+import './deck-commander.css';
+import './deck-sections.css';
+import './color-identity.css';
+import './mobile-layout.css';
+import './card-viewer.css';
+import './android-pass.css';
+import './collection-value.css';
+import './discover-actions.css';
+import './discovery-add.css';
+import './deck-ownership.css';
+import './deck-summary.css';
+import './scanner-live.css';
+import './token-pair.css';
+import './foil.css';
+import './modal-active.css';
+import './mobile-viewport.css';
+import './selection.css';
+import './workspace.css';
+
+const root = createRoot(document.getElementById('root')!);
+void migrateLegacyDatabase().then(repairOverlinkedCards).then(repairDuplicateCollectionCopies).then(repairDuplicateDeckEntries).then(() => root.render(<React.StrictMode><PricingProvider><App /></PricingProvider></React.StrictMode>)).catch(error => {
+  root.render(<div style={{ padding: 24, color: '#f4f4ef', fontFamily: 'sans-serif' }}><h1>Could not open WUBRG data</h1><p>{String(error)}</p><button onClick={() => location.reload()}>Retry</button></div>);
+});

@@ -1,0 +1,257 @@
+.app-shell, .life-counter { --ui-radius: 7px; }
+.app-shell[data-accent] { background: #0d1212; }
+.app-shell[data-accent] .topbar { backdrop-filter: none; }
+.app-shell .top-actions .icon-button { margin-left: 0; }
+.app-shell[data-accent] :is(.button.primary, .brand-mark) { box-shadow: none; }
+.app-shell[data-accent] .brand-mark { background: transparent; }
+.brand-mark img { width: 100%; height: 100%; }
+.art-fallback img, .selection-mark img, .scan-match-art img { display: block; width: 1em; height: 1em; }
+.art-fallback img { opacity: .65; }
+.app-shell :is(.button, .icon-button, .nav-link, .brand-mark, .search-field, .discover-search,
+  .discover-search button, .toolbar select, .view-switch, .view-switch button, .quantity,
+  .bulk-open-button, .deck-search-field, .deck-sort-select, .deck-hero-settings, .deck-drag-handle,
+  .board-tabs button, .advanced-search select, .advanced-search input, .advanced-search button,
+  .quick-searches button, .discovery-card-actions button, .accent-option, .accent-swatch,
+  .modern-edition-trigger, .modern-edition-search, .modern-edition-list button, .modern-pair-trigger,
+  .modern-viewer-actions button, .collection-value-editor input, .collection-value-editor select) {
+  border-radius: var(--ui-radius);
+}
+.app-shell :is(.hero, .welcome-panel, .workshop-banner, .recent-card, .collection-card, .discovery-card,
+  .deck-tile, .deck-hero, .deck-reorder-item.is-dragging, .settings-card, .insight-panel,
+  .analysis-card, .small-modal, .detail-modal, .picker-modal, .import-modal, .modern-viewer,
+  .collection-bulk-modal, .deck-collection-modal, .discovery-add-dialog, .token-pair-sheet) {
+  border-radius: var(--ui-radius);
+}
+.app-shell .button:hover,
+.app-shell .collection-card:hover,
+.app-shell .discovery-card:hover { transform: none; }
+.app-shell[data-accent] .discovery-card:hover { box-shadow: none; }
+.app-shell .content { padding-top: 22px; }
+
+.app-shell[data-accent] .hero {
+  min-height: 190px;
+  background: radial-gradient(ellipse at right top, var(--accent-glow, #8bc99b30), transparent 72%),
+    linear-gradient(110deg, var(--theme-surface, #151f19), var(--accent-hero-deep, #14251a));
+  border-color: var(--theme-border, #304435);
+  box-shadow: none;
+  margin-bottom: 14px;
+}
+.app-shell[data-accent] .hero::after {
+  z-index: 1;
+  background: linear-gradient(90deg, var(--theme-surface, #151f19) 12%, transparent 74%);
+}
+.hero .hero-content { padding: 22px 24px; }
+.hero h1 { margin: 0 0 13px; font-size: clamp(30px, 5vw, 48px); }
+.hero-mark {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  width: clamp(205px, 20vw, 245px);
+  height: auto;
+  opacity: .7;
+  transform: translateY(-54%) rotate(-8deg);
+  mask-image: linear-gradient(120deg, #0000, #000 48%, #000 76%, #0008);
+  pointer-events: none;
+}
+.app-shell .summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-block: 1px solid var(--theme-border, #304435);
+  margin-bottom: 22px;
+}
+.app-shell[data-accent] .summary-grid .metric {
+  grid-column: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 12px;
+  background: transparent;
+  min-width: 0;
+}
+.app-shell .summary-grid .metric + .metric { border-left: 1px solid var(--theme-border, #304435); }
+.app-shell .summary-grid .metric-icon { display: none; }
+.app-shell .summary-grid .metric strong { font-size: clamp(16px, 4.3vw, 24px); overflow-wrap: anywhere; }
+.app-shell[data-accent] :is(.welcome-panel, .workshop-banner) {
+  background: transparent;
+  border-color: var(--theme-border, #304435);
+}
+.workshop-banner h2 { margin: 0; }
+.app-shell .workspace-actions { margin-bottom: 10px; }
+.workspace-actions .page-actions { justify-content: flex-start; }
+.app-shell[data-accent] .collection-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+  gap: 10px;
+  padding: 10px 0;
+  margin-bottom: 12px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--theme-border, #304435);
+  border-radius: 0;
+}
+.app-shell .collection-overview span { font-size: 11px; letter-spacing: 0; }
+.app-shell .collection-overview strong { font-size: 22px; margin: 2px 0 0; }
+.app-shell .toolbar { align-items: stretch; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.app-shell .toolbar .search-field { flex: none; width: 100%; max-width: none; }
+.app-shell .toolbar-filters { justify-content: flex-start; padding: 4px 0 2px; overflow: visible; }
+.workspace-disclosure { min-width: 0; }
+.workspace-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  color: var(--accent-soft, #d5e4d4);
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+.workspace-disclosure > summary::-webkit-details-marker { display: none; }
+.workspace-disclosure > summary:hover,
+.workspace-disclosure[open] > summary { border-color: var(--theme-border, #304435); }
+.workspace-disclosure[open] > summary > svg:last-child { transform: rotate(180deg); }
+.app-shell .list-heading {
+  gap: 10px;
+  margin: 10px 0 5px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+}
+.app-shell .card-list { gap: 0; }
+.app-shell[data-accent] .card-list .collection-card:not(.is-marked) {
+  border: 0;
+  border-bottom: 1px solid var(--theme-border, #304435);
+  border-radius: 0;
+  background: transparent;
+}
+.app-shell[data-accent] .card-list .collection-card:hover {
+  background: var(--theme-surface, #151f19);
+}
+.app-shell .card-list .card-image-button,
+.app-shell .card-list .card-image-button .artwork { border-radius: var(--ui-radius); }
+.app-shell .discover-search { box-shadow: none; }
+.app-shell .discover-filters { margin-bottom: 5px; }
+.app-shell .discovery-tools { margin: 5px 0; }
+.app-shell[data-accent] .advanced-search {
+  background: none;
+  border: 0;
+  margin-bottom: 7px;
+  padding: 2px 0;
+}
+.app-shell .deck-back { margin: 0 0 6px; }
+.app-shell[data-accent] .deck-hero {
+  min-height: 0;
+  padding: 16px;
+  margin-bottom: 7px;
+  background: var(--theme-surface, #151f19);
+}
+.app-shell .deck-hero > .artwork::after {
+  background: linear-gradient(90deg, #0c1111ed, #0c1111b3 45%, #0c111136);
+}
+.app-shell .deck-hero h1 { font-size: clamp(26px, 5vw, 38px); overflow-wrap: anywhere; }
+.app-shell .deck-hero p { margin-bottom: 8px; }
+.deck-format { color: var(--accent-soft, #d5e4d4); font-size: 12px; font-weight: 700; }
+.app-shell .deck-hero-commander {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+}
+.deck-hero-commander summary span { overflow-wrap: anywhere; }
+.app-shell .deck-hero-commander-controls { flex-wrap: wrap; margin: 4px 0 7px; }
+.app-shell .deck-hero-settings { backdrop-filter: none; }
+.app-shell .deck-action-bar {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin: 0 0 8px;
+}
+.app-shell .deck-action-bar .button { flex: none; }
+.deck-exports > summary { min-height: 40px; }
+.deck-exports > div { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+.app-shell .modern-viewer.is-preview { backdrop-filter: blur(6px); }
+.app-shell .modern-viewer .collection-value-editor { border-radius: var(--ui-radius); }
+.pricing-settings-fields { display: grid; gap: 10px; margin: 12px 0; }
+.pricing-settings-fields > div { display: grid; gap: 4px; min-width: 0; font-size: 12px; }
+.pricing-settings-fields button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--theme-border, #304435);
+  border-radius: var(--ui-radius);
+  background: var(--theme-surface-2, #1b2920);
+  color: inherit;
+}
+.pricing-picker {
+  width: min(420px, calc(100% - 28px));
+  max-height: min(600px, 75dvh);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--ui-radius);
+  background: var(--theme-surface);
+  color: inherit;
+}
+.pricing-picker::backdrop { background: #0008; backdrop-filter: blur(4px); }
+.pricing-picker-panel { display: flex; flex-direction: column; gap: 12px; max-height: min(600px, 75dvh); padding: 16px; }
+.pricing-picker-options { display: grid; gap: 6px; overflow-y: auto; overscroll-behavior: contain; }
+.pricing-picker-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--ui-radius);
+  background: var(--theme-surface-2);
+  color: inherit;
+  text-align: left;
+}
+.pricing-picker-options button[aria-pressed="true"] {
+  border-color: var(--accent-border);
+  background: var(--accent-panel);
+  color: var(--accent-soft);
+}
+.pricing-picker-options button span { flex: 1; }
+.app-shell .modern-preview-stats > div:not(.modern-preview-decks) {
+  border: 0;
+  border-bottom: 1px solid var(--theme-border, #304435);
+  border-radius: 0;
+  background: none;
+}
+.modern-viewer .card-unit-price, .card-viewer .card-unit-price {
+  flex: none;
+  padding: 2px 8px;
+  text-align: center;
+  color: var(--accent-soft, #d5e4d4);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.modern-viewer.is-full > .card-unit-price { padding-bottom: 6px; }
+
+.life-counter :is(.life-seat, .life-dialog, .life-hub, .life-swords, .life-hit-badge, .life-quick-slot, .life-icon,
+  .life-setting-trigger, .life-presets button, .life-search, .life-recent-commanders summary,
+  .life-art-results button, .life-commander-slot > button:first-child, .life-swatches button) { border-radius: var(--ui-radius); }
+
+@media (max-width: 760px) {
+  .app-shell .content { padding-top: 13px; }
+  .app-shell .hero { min-height: 156px; }
+  .hero .hero-content { padding: 16px; }
+  .hero-mark { right: -23px; width: clamp(174px, 48vw, 205px); opacity: .6; }
+  .app-shell .deck-hero-content { padding-right: 34px; }
+  .app-shell .deck-hero-actions { margin-top: 0; }
+  .wubrg-keyboard-open .discover-filters { display: none; }
+}
+.scanner-index-settings progress { display: block; width: 100%; height: 6px; margin-top: 10px; accent-color: var(--accent); }

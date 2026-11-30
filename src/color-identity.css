@@ -1,0 +1,4 @@
+.detail-sub { flex-wrap: wrap; }
+.detail-type { flex: 1 1 160px; min-width: 0; }
+.detail-identity { display: inline-flex; align-items: center; gap: 8px; flex: none; margin-left: auto; white-space: nowrap; color: var(--accent-soft, #d7f0d7); font-weight: 800; }
+.detail-identity .mana-pips { gap: 3px; }

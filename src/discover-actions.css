@@ -1,0 +1,21 @@
+.discovery-card-art { display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; }
+.discovery-card-art .artwork { width:100%; }
+.discovery-card-title { display:flex; align-items:center; justify-content:space-between; gap:7px; min-width:0; }
+.discovery-card-title>button { min-width:0; padding:0; border:0; background:none; color:#edf3e9; text-align:left; font:800 12px Manrope,sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+.discovery-card-title>button:hover { color:var(--accent-soft,#bde3bc); }
+.mana-cost { display:inline-flex; align-items:center; justify-content:flex-end; gap:2px; flex:none; max-width:58%; overflow-x:auto; scrollbar-width:none; white-space:nowrap; }
+.mana-cost::-webkit-scrollbar { display:none; }
+.mana-cost .mana-symbol,.mana-cost-fallback { width:17px; height:17px; flex:none; }
+.mana-cost-fallback { display:inline-grid; place-items:center; border-radius:50%; background:#ccc6ae; color:#2d2c28; font-size:9px; font-weight:800; }
+.mana-cost-divider { padding:0 2px; color:var(--theme-muted,#9dad9e); font-size:10px; }
+.mana-cost.empty { color:var(--theme-muted,#9dad9e); font-size:12px; }
+.discovery-card-bottom { gap:8px; }
+.discovery-card-bottom>b { margin-left:auto; flex:none; white-space:nowrap; text-align:right; }
+.discovery-card-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:5px; }
+.discovery-card-actions button { min-height:28px; display:inline-flex; align-items:center; justify-content:center; gap:3px; padding:4px 7px; border:1px solid var(--accent-border,#45654b); border-radius:7px; background:transparent; color:var(--accent-soft,#bde3bc); font-size:10px; font-weight:800; white-space:nowrap; }
+.discovery-card-actions .discovery-add { background:var(--accent-panel,#294731); }
+.discovery-card-actions button:disabled { opacity:.55; }
+.app-shell[data-display-mode="art"] .discovery-card-art,.app-shell[data-display-mode="art"] .discovery-card-art .artwork { height:100%; }
+.app-shell[data-display-mode="pure"] .discovery-card-art { display:none; }
+.app-shell[data-display-mode="pure"] .discovery-card-bottom { align-items:center; }
+@media (max-width:450px) { .app-shell[data-display-mode="art"] .discovery-card-actions { justify-content:flex-start; gap:3px; } .app-shell[data-display-mode="art"] .discovery-card-actions button { padding-inline:5px; font-size:9px; } }

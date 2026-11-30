@@ -1,0 +1,45 @@
+.foil-artwork,
+.modern-card-surface.foil-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(112deg,
+    rgba(222, 68, 123, .48) 0%,
+    rgba(236, 117, 54, .46) 16%,
+    rgba(225, 192, 54, .44) 32%,
+    rgba(56, 191, 133, .48) 49%,
+    rgba(49, 166, 218, .50) 66%,
+    rgba(110, 93, 218, .49) 82%,
+    rgba(210, 78, 183, .48) 100%);
+  background-size: 180% 180%;
+  mix-blend-mode: color;
+  opacity: .8;
+}
+
+.modern-card-surface .foil-sheen {
+  border-radius: inherit;
+  animation: foil-prism 5s ease-in-out infinite alternate;
+}
+
+.foil-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 35%, #fff5 49%, transparent 62%);
+  opacity: .22;
+}
+
+@keyframes foil-prism {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-card-surface .foil-sheen,.modern-full-card .foil-sheen { animation: none; }
+}

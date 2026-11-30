@@ -1,0 +1,18 @@
+.deck-summary-tile { height:218px; min-height:218px; background:var(--accent-panel,#24382a); }
+.deck-summary-tile>.artwork:after { display:block; background:#0003; }
+.deck-summary-tile .deck-tile-content { position:relative; inset:auto; height:100%; min-height:218px; padding:18px 48px 18px 18px; }
+.deck-summary-tile .deck-tile-content>div { margin-top:auto; }
+.deck-summary-tile h3 { font-size:25px; line-height:1.1; text-shadow:0 2px 10px #000,0 1px 3px #000; }
+.deck-summary-tile p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; margin-top:8px; color:#f2f4ef; font-size:11px; line-height:1.45; white-space:normal; text-shadow:0 2px 7px #000,0 1px 2px #000; }
+.deck-summary-tile .deck-tile-content>svg { right:17px; bottom:18px; color:#f2f4ef; filter:drop-shadow(0 1px 4px #000); }
+.deck-tile-identity { position:absolute; top:15px; right:16px; display:inline-flex; align-items:center; gap:6px; max-width:calc(100% - 32px); padding:5px 7px; border-radius:7px; background:#0c1110b8; color:#f2f4ef; font-size:10px; font-weight:800; white-space:nowrap; }
+.deck-tile-identity>span:first-child { overflow:hidden; text-overflow:ellipsis; }
+.deck-tile-pips { display:inline-flex; align-items:center; flex:none; gap:2px; }
+.deck-tile-pips img { width:17px; height:17px; object-fit:contain; }
+.deck-reorder-item { position:relative; min-width:0; }
+.deck-reorder-item>.deck-summary-tile { width:100%; }
+.deck-reorder-item.is-dragging { border-radius:15px; background:var(--accent-panel,#24382a55); box-shadow:inset 0 0 0 2px var(--theme-accent,#dcc18a); }
+.deck-reorder-item.is-dragging>.deck-summary-tile,.deck-reorder-item.is-dragging>.deck-drag-handle { opacity:0; }
+.deck-tile.deck-drag-preview { position:fixed; z-index:1000; pointer-events:none; opacity:.97; transform:scale(1.035); transform-origin:center; transition:none; border-color:var(--theme-accent,#dcc18a); box-shadow:0 0 0 2px var(--theme-accent,#dcc18a),0 26px 55px #000a; }
+.deck-drag-handle { position:absolute; z-index:3; top:10px; left:10px; width:40px; height:40px; display:grid; place-items:center; border:1px solid #ffffff45; border-radius:10px; background:#101511c9; color:#f5efe1; pointer-events:none; }
+.deck-summary-tile { touch-action:pan-y; -webkit-touch-callout:none; user-select:none; }

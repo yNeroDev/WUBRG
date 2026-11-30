@@ -1,0 +1,75 @@
+/* Keep phone layouts within the viewport; long card names and controls may shrink. */
+@media (max-width: 600px) {
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body { min-width: 0; }
+
+  .app-shell, .main-shell, .content,
+  .content > *, .page-intro, .toolbar, .toolbar-filters,
+  .settings-grid, .settings-card, .analysis-grid, .analysis-card,
+  .insights-grid, .insight-panel, .scanner-layout, .scanner-panel,
+  .deck-grid, .art-grid, .recent-grid, .deck-hero,
+  .deck-tabs, .board-tabs, .playtest, .collection-card,
+  .detail-modal, .small-modal, .picker-modal, .import-modal {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .app-shell, .main-shell, .content, .topbar {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  img, video, canvas, svg { max-width: 100%; }
+
+  .page-actions, .hero-actions, .deck-hero-actions,
+  .scanner-actions, .deck-management > div, .picker-board {
+    flex-wrap: wrap;
+  }
+
+  .toolbar-filters {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: visible;
+  }
+
+  .toolbar select, .board-select, .advanced-search select,
+  .advanced-search input { min-width: 0; max-width: 100%; }
+
+  .art-grid, .deck-grid { grid-template-columns: minmax(0, 1fr); }
+  .recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .collection-card { gap: 8px; }
+  .collection-card .card-copy { min-width: 0; }
+  .collection-card-end { flex: none; }
+  .price-block { min-width: 0; }
+
+  .deck-tabs, .board-tabs {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .detail-panel, .detail-data > div, .form-grid > *,
+  .settings-card > *, .analysis-card > *, .insight-panel > * {
+    min-width: 0;
+  }
+
+  .small-modal, .picker-modal { padding: 18px 16px; }
+  .modal-backdrop { padding: 8px; }
+  .picker-search, .scanner-query, .discover-search { min-width: 0; }
+  .picker-search input, .scanner-query input, .discover-search input { min-width: 0; }
+}
+
+@media (max-width: 390px) {
+  .content { padding-inline: 12px; }
+  .collection-card { padding-right: 7px; }
+  .card-image-button .artwork { width: 60px; }
+  .collection-card-end { gap: 3px; }
+  .collection-card .price-block { display: none; }
+  .page-actions .button { padding-inline: 11px; }
+}

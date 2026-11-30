@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WUBRG</string>
+    <string name="title_activity_main">WUBRG</string>
+    <string name="package_name">app.arcana.collection</string>
+    <string name="custom_url_scheme">app.arcana.collection</string>
+</resources>

@@ -1,0 +1,6 @@
+.deck-sections { display: grid; gap: 18px; }
+.deck-category { min-width: 0; }
+.deck-category-heading { display: flex; align-items: center; gap: 9px; margin: 0 0 7px; padding: 0 2px 8px; border-bottom: 1px solid var(--theme-border, #344739); }
+.deck-category-heading h3 { margin: 0; color: var(--accent-soft, #cde9ce); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.deck-category-heading span { color: var(--theme-muted, #96b79b); font-size: 10px; font-weight: 800; }
+.deck-category .deck-card-list { gap: 6px; }

@@ -1,0 +1,22 @@
+html.wubrg-modal-open,
+body.wubrg-modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.modal-backdrop {
+  overscroll-behavior: contain;
+}
+
+.modal-backdrop > * {
+  overscroll-behavior: contain;
+}
+
+.modern-viewer.is-preview .modern-preview-info,
+.modern-viewer.is-preview .modern-preview-stats {
+  touch-action: none;
+}
+
+.modern-full-image {
+  touch-action: none;
+}

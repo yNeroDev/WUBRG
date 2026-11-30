@@ -1,0 +1,4 @@
+.deck-card-list .ownership.owned,
+.app-shell[data-accent="gold"] .deck-card-list .ownership.owned,
+.app-shell[data-accent="rose"] .deck-card-list .ownership.owned { color:#b9e6c1; background:#31584077; border:1px solid #78ae835e; }
+.deck-card-list .ownership.missing { color:#f0b1b1; background:#6b363e66; border:1px solid #b778805e; }

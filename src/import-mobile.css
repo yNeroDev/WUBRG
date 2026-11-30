@@ -1,0 +1,104 @@
+.import-new-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 9px;
+  margin: 0 0 10px;
+}
+
+.import-new-deck label {
+  color: var(--theme-muted, #a1b5a4);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.import-new-deck input,
+.import-new-deck select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid var(--theme-border, #3e5843);
+  border-radius: 7px;
+  background: var(--theme-surface-2, #1e2c22);
+  color: #f1f4ef;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 8px;
+  }
+
+  .import-modal {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 18px 16px 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .import-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .import-controls .file-button,
+  .import-controls select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .import-controls .file-button {
+    justify-content: center;
+  }
+
+  .import-new-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .import-textarea {
+    flex: none;
+    height: 130px;
+  }
+
+  .import-preview {
+    flex: none;
+    max-height: 145px;
+  }
+
+  .import-preview > div,
+  .import-preview > div > span {
+    min-width: 0;
+  }
+
+  .import-preview > div > span,
+  .import-errors span {
+    overflow-wrap: anywhere;
+  }
+
+  .import-preview > div > small {
+    flex: none;
+  }
+
+  .import-footer {
+    position: sticky;
+    bottom: -14px;
+    z-index: 1;
+    flex: none;
+    background: var(--theme-surface, #151f19);
+    padding: 12px 0 0;
+    margin-top: 12px;
+  }
+
+  .import-footer .button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}

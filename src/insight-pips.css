@@ -1,0 +1,6 @@
+.insight-identity { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.insight-mana-group { display: inline-flex; align-items: center; flex: none; }
+.insight-mana { width: 21px; height: 21px; display: block; flex: none; object-fit: contain; }
+.insight-mana-group.multicolor .insight-mana { width: 17px; height: 17px; border-radius: 50%; box-shadow: 0 0 0 2px var(--theme-surface, #17221c); }
+.insight-mana-group.multicolor .insight-mana + .insight-mana { margin-left: -4px; }
+.mana-symbol { width: 17px; height: 17px; display: block; flex: none; object-fit: contain; }
